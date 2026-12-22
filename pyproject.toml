@@ -1,0 +1,31 @@
+[project]
+name = "exaone"
+version = "0.1.0"
+description = "CPU in-context classification for the CAMPP benchmark"
+readme = "README.md"
+authors = [
+    { name = "Daniel Nudelman", email = "danielndelman@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "exaonetabular",
+    "numpy>=2.3.5,<3",
+    "scikit-learn>=1.7.2,<2",
+    "torch>=2.6,<3",
+]
+
+[project.scripts]
+exaone = "exaone:main"
+
+[tool.uv.sources]
+exaonetabular = { git = "https://github.com/LGAI-Research/EXAONE-Tabular.git", rev = "d149d0f0441053f0cf6b2b45f4b2067a81619cf9" }
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[build-system]
+requires = ["uv_build>=0.12.10,<0.13.0"]
+build-backend = "uv_build"
